@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EDMCARD - Portefeuille Digital Togo</title>
+    
+    <link rel="icon" type="image/png" href="icon.png">
+    <link rel="apple-touch-icon" href="icon.png">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1e3c72">
+
+    <style>
+        :root { --bleu: #1e3c72; --or: #bf953f; --rouge: #e74c3c; --vert: #27ae60; }
+        body { font-family: 'Segoe UI', sans-serif; margin: 0; background: #f4f7f6; color: #333; }
+        
+        /* Design Carte et Menu */
+        .card { background: linear-gradient(135deg, var(--bleu), #2a5298); color: white; padding: 25px; border-radius: 20px; margin: 20px; box-shadow: 0 10px 20px rgba(0,0,0,0.2); position: relative; }
+        .btn-main { width: 100%; padding: 15px; border: none; border-radius: 12px; font-weight: bold; cursor: pointer; margin-top: 10px; color: white; }
+        
+        /* Modal Style */
+        .modal-overlay { position: fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); display:none; align-items:center; justify-content:center; z-index:2000; }
+        .modal-content { background:white; padding:20px; border-radius:15px; width:90%; max-width:400px; text-align:center; }
+        
+        /* WhatsApp Floating */
+        .whatsapp-float { position: fixed; width: 60px; height: 60px; bottom: 20px; right: 20px; background: #25d366; border-radius: 50px; display: flex; align-items: center; justify-content: center; box-shadow: 2px 2px 10px rgba(0,0,0,0.3); z-index: 1000; }
+        .whatsapp-float img { width: 35px; }
+
+        /* FAQ Accordion */
+        .faq-item { border-bottom: 1px solid #eee; padding: 10px 0; cursor: pointer; text-align: left; }
+        .faq-answer { max-height: 0; overflow: hidden; transition: 0.3s; font-size: 0.8rem; color: #666; }
+        .active .faq-answer { max-height: 100px; padding-top: 5px; }
+
+        /* Admin Secret Area */
+        #admin-btn { opacity: 0.05; position: fixed; bottom: 0; left: 0; width: 50px; height: 50px; cursor: default; }
+    </style>
+</head>
+<body>
+
+    <div id="app">
+        <div class="card">
+            <div style="font-size: 0.8rem; opacity: 0.8;">Solde Disponible</div>
+            <div style="font-size: 2.2rem; font-weight: bold;" id="display-solde">0 FCFA</div>
+            <div style="margin-top: 20px; font-size: 0.9rem; letter-spacing: 2px;">**** **** **** 2026</div>
+        </div>
+
+        <div style="padding: 0 20px;">
+            <button onclick="ouvrirModal('recharge')" class="btn-main" style="background: var(--vert);">âž• Recharger (Frais 5%)</button>
+            <button onclick="ouvrirModal('retrait')" class="btn-main" style="background: var(--rouge);">ðŸ“¤ Retirer vers Mobile Money</button>
+        </div>
+
+        <div style="margin: 25px 20px; background: white; border-radius: 15px; padding: 15px;">
+            <h4 style="margin: 0 0 10px 0;">ActivitÃ©s rÃ©centes</h4>
+            <div id="historique-liste" style="font-size: 0.85rem;"></div>
+        </div>
+
+        <div style="margin: 20px; background: white; border-radius: 15px; padding: 15px;">
+            <h4 style="margin-top:0">â“ Aide & FAQ</h4>
+            <div class="faq-item" onclick="this.classList.toggle('active')">
+                <b>Pourquoi 5% de frais ?</b>
+                <div class="faq-answer">Ces frais couvrent les coÃ»ts de rÃ©seau TMoney/Flooz et la sÃ©curisation de votre compte.</div>
+            </div>
+            <div class="faq-item" onclick="this.classList.toggle('active')">
+                <b>DÃ©lai de retrait ?</b>
+                <div class="faq-answer">Entre 15 et 45 minutes selon l'affluence des demandes.</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-recharge" class="modal-overlay">
+        <div class="modal-content">
+            <h3>Recharger mon compte</h3>
+            <input type="number" id="input-recharge" placeholder="Montant (ex: 5000)" style="width:90%; padding:10px; margin-bottom:10px;">
+            <button onclick="validerAction('depot')" class="btn-main" style="background: var(--vert);">Confirmer le DÃ©pÃ´t</button>
+            <button onclick="fermerModals()" style="background:none; border:none; color:gray; margin-top:10px;">Annuler</button>
+        </div>
+
+    </div>
+
+    <div id="admin-btn" onclick="ouvrirAdmin()"></div>
+function ouvrirAdmin() {
+    let pass = prompt("Code Secret Admin ?");
+    if(pass === "2026") 
+	// Ã€ ajouter dans la section Admin pour calculer la performance
+function calculerPerformance() {
+    let totalDepots = 0;
+    db.historique.forEach(h => {
+        if(h.v > 0) totalDepots += (h.v / 0.95); // On retrouve le montant initial avant les 5%
+    });
+    
+    let message = `ðŸ“Š BILAN EDMCARD :\n`;
+    message += `--------------------------\n`;
+    message += `ðŸ’° Flux total gÃ©rÃ© : ${Math.floor(totalDepots)} FCFA\n`;
+    message += `ðŸ“ˆ Commissions (5%) : ${Math.floor(db.gainsAdmin)} FCFA\n`;
+    message += `ðŸ’³ Solde actuel clients : ${db.soldes.bleue} FCFA`;
+    
+    alert(message);
+}{
+        let action = prompt("1: Voir Gains | 2: CrÃ©diter un Client");
+        if(action === "1") {
+            alert(`Tes gains totaux : ${db.gainsAdmin} FCFA`);
+        } else if(action === "2") {
+            let montantReel = prompt("Combien le client a-t-il envoyÃ© (ex: 5000) ?");
+            let montant = parseInt(montantReel);
+            if(!isNaN(montant)) {
+                // On applique les 5%
+                const commission = montant * 0.05;
+                const net = montant - commission;
+                
+                // Note: Dans une version Cloud, tu devrais ici chercher l'ID du client.
+                // Pour l'instant, si tu es sur son tÃ©lÃ©phone, cela crÃ©ditera le solde local.
+                db.soldes.bleue += net;
+                db.gainsAdmin += commission;
+                sauvegarder();
+                majAffichage();
+                alert("Compte client crÃ©ditÃ© avec succÃ¨s !");
+            }
+        }
+    }
+}
+    <a href="https://wa.me/22891072755?text=Bonjour%20EDMCARD%20j'ai%20un%20problÃ¨me" class="whatsapp-float" target="_blank">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg">
+    </a>
+
+    <script>
+        // --- BASE DE DONNÃ‰ES LOCALE ---
+        let db = JSON.parse(localStorage.getItem('edm_db')) || {
+            soldes: { bleue: 0 },
+            gainsAdmin: 0,
+            historique: []
+        };
+
+        function sauvegarder() {
+            localStorage.setItem('edm_db', JSON.stringify(db));
+            // Ici tu peux ajouter ton code Firebase : dbRef.set(db);
+        }
+
+        function majAffichage() {
+            document.getElementById('display-solde').innerText = `${db.soldes.bleue} FCFA`;
+            const liste = document.getElementById('historique-liste');
+            liste.innerHTML = db.historique.slice(0, 5).map(h => `
+                <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid #eee;">
+                    <span>${h.t}</span>
+                    <span style="color:${h.v > 0 ? 'green':'red'}">${h.v > 0 ? '+':''}${h.v} F</span>
+                </div>
+            `).join('') || "Aucune transaction";
+        }
+
+        function validerAction(type) {
+            const m = parseInt(document.getElementById('input-recharge').value);
+            if(isNaN(m) || m <= 0) return alert("Montant invalide");
+
+            if(type === 'depot') {
+                const commission = m * 0.05;
+                const net = m - commission;
+                db.soldes.bleue += net;
+                db.gainsAdmin += commission;
+                db.historique.unshift({ t: "DÃ©pÃ´t Carte", v: net });
+                alert(`ReÃ§u : ${net} FCFA (Frais : ${commission} F)`);
+            }
+            sauvegarder();
+            majAffichage();
+            fermerModals();
+        }
+
+        function ouvrirModal(id) { document.getElementById('modal-'+id).style.display = 'flex'; }
+        function fermerModals() { document.querySelectorAll('.modal-overlay').forEach(m => m.style.display = 'none'); }
+        function ouvrirAdmin() { if(prompt("Code Secret Admin ?") === "2026") alert(`Gains accumulÃ©s : ${db.gainsAdmin} FCFA`); }
+
+        // Initialisation
+        majAffichage();
+    </script>
+</body>
+</html>
